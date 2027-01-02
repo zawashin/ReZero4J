@@ -1,6 +1,7 @@
 package rezero4j.common;
 
 import rezero4j.Environment;
+import rezero4j.rlearning.RLAgent;
 import java.util.Arrays;
 import java.util.Random;
 

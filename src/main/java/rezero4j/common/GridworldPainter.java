@@ -10,7 +10,7 @@ import java.util.Random;
 /**
  * @author Shin-Ichiro Serizawa <zawashin@outlook.com>
  */
-public class GridworldPainter extends NvPainter {
+public class GridworldPainter extends NvPainter<Grid> {
 
     Grid grid;
     GridAgent agent;
@@ -25,7 +25,7 @@ public class GridworldPainter extends NvPainter {
     int n, m;
 
     public GridworldPainter(int width, int height, Object model) {
-        super(width, height, model);
+        super(width, height, (Grid) model);
         grid = (Grid) model;
         agent = grid.getAgent();
         m = grid.stateMap.length;
@@ -66,6 +66,8 @@ public class GridworldPainter extends NvPainter {
         //painter.setV(valueArray);
         painter.setQ(q);
         painter.setPi(pi);
+        painter.render();
+        painter.swap();
         final NvFrame frame = new NvFrame(painter);
         frame.setVisible(true);
         frame.setTitle("Grid World State");
@@ -80,7 +82,8 @@ public class GridworldPainter extends NvPainter {
     }
 
     @Override
-    public void paint(Graphics g) {
+    public void render() {
+        Graphics2D g = g2;
 
         clear(g);
         int numColorLevels = 8;
@@ -327,9 +330,8 @@ public class GridworldPainter extends NvPainter {
             }
         }
         // 線幅の変更
-        Graphics2D g2 = (Graphics2D) g;
         BasicStroke bs = new BasicStroke(3);
-        g2.setStroke(bs);
+        g.setStroke(bs);
         g.setColor(Color.BLACK);
 
         g.drawLine(xs, ys, xs, ye);

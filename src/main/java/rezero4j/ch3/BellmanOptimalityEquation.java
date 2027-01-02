@@ -8,7 +8,7 @@ import org.jfree.chart.ChartFrame;
 import org.jfree.chart.JFreeChart;
 import org.jfree.data.xy.XYSeries;
 import org.jfree.data.xy.XYSeriesCollection;
-import rezero4jv1.common.ArrayUtils;
+import rezero4j.common.ArrayUtils;
 
 import java.awt.*;
 import java.util.ArrayList;

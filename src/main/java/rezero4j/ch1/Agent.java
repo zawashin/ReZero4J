@@ -1,6 +1,6 @@
 package rezero4j.ch1;
 
-import rezero4jv1.common.ArrayUtils;
+import rezero4j.common.ArrayUtils;
 
 import java.util.Random;
 
